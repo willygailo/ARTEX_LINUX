@@ -8,6 +8,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Linux%20amd64%20%7C%20arm64-06B6D4?style=for-the-badge&logo=linux&logoColor=white)](QUICKSTART.md)
 [![Skills](https://img.shields.io/badge/Modular%20Skills-40%20Tools-10B981?style=for-the-badge&logo=kalilinux&logoColor=white)](#-included-modular-skills-40-folders)
 [![Database](https://img.shields.io/badge/PostgreSQL-16%20Alpine-336791?style=for-the-badge&logo=postgresql&logoColor=white)](docker-compose.yml)
+[![Contributors](https://img.shields.io/github/contributors/willygailo/ARTEX_LINUX?style=for-the-badge&color=8B5CF6&logo=github)](https://github.com/willygailo/ARTEX_LINUX/graphs/contributors)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-F59E0B?style=for-the-badge)](https://www.gnu.org/licenses/agpl-3.0.html)
 
 **Turnkey Linux & Kali workspace for [ARTEX](https://github.com/RuoJi6/ARTEX) — an autonomous multi-agent security assessment platform powered by a Dual-Graph engine (Exploration Graph + Asset Graph), MITM traffic recording, and 40 isolated per-tool skills.**
@@ -17,6 +18,7 @@
 [🧩 40 Modular Skills](#-included-modular-skills-40-folders) ·
 [🤖 LLM Setup](#-llm-provider-configuration) ·
 [🏗️ Architecture](#️-architecture-overview) ·
+[🤝 Contributors](#-contributors) ·
 [⚖️ License & Ethics](#️-authorized-use--license)
 
 </div>
@@ -187,6 +189,18 @@ ARTEX_LINUX/
 - **Start/stop PostgreSQL:** `docker compose up -d` / `docker compose stop`
 - **One-click upgrade:** Open **System → Settings → Version & Update** in the Web UI (supported automatically because `./run-artex.sh` delegates to `./start.sh`).
 - **Backup & Restore:** Available inside **System → Settings → Backup & Migration** (`artex-backup-*.tar.zst`).
+
+---
+
+## 🤝 Contributors
+
+Thanks to everyone helping improve **ARTEX LINUX** and its modular skill ecosystem! Want to add a new per-tool skill (`skills/<tool>/SKILL.md`) or improve `setup.sh`? Pull requests and issues are welcome.
+
+<div align="center">
+  <a href="https://github.com/willygailo/ARTEX_LINUX/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=willygailo/ARTEX_LINUX" alt="ARTEX LINUX Contributors" />
+  </a>
+</div>
 
 ---
 
