@@ -3,6 +3,7 @@ name: wafw00f
 description: Web Application Firewall (WAF) and CDN protection fingerprinter used to adapt scan rates and interpret 403/429 responses.
 when_to_use: Checking whether an authorized web target sits behind a WAF (Cloudflare, AWS WAF, Akamai, Imperva, ModSecurity) before running fuzzers or scanners.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # wafw00f — WAF Fingerprinting

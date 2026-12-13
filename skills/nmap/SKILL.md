@@ -3,6 +3,7 @@ name: nmap
 description: Authoritative port scanning, service/version fingerprinting, OS detection, and safe NSE script auditing.
 when_to_use: Confirming open ports, identifying exact service banners/versions, or running targeted safe NSE scripts on authorized hosts.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Nmap — Service Fingerprinting & NSE Auditing

@@ -3,6 +3,7 @@ name: trufflehog
 description: Deep credential and secret detector supporting git repositories, filesystems, and optional live verification of discovered keys.
 when_to_use: Auditing source code, JS assets, or local repositories when deeper regex/entropy detectors beyond gitleaks are needed.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # TruffleHog — Deep Secret Discovery

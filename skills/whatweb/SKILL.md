@@ -3,6 +3,7 @@ name: whatweb
 description: Web technology, CMS, server framework, header, and JavaScript library fingerprinter.
 when_to_use: Quickly identifying CMS platforms (WordPress, Drupal, Joomla), web servers, security headers, cookies, and frontend/backend libraries on authorized URLs.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # WhatWeb — Web Stack Fingerprinting

@@ -3,6 +3,7 @@ name: wpscan
 description: WordPress security auditor for identifying core version, installed plugins/themes, exposed endpoints, and known WordPress CVEs.
 when_to_use: Auditing an authorized site after whatweb or httpx confirms it is running WordPress.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # WPScan — WordPress Security Auditing

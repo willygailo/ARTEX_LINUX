@@ -3,6 +3,7 @@ name: nuclei
 description: Template-driven vulnerability, misconfiguration, and exposure scanner using local ~/nuclei-templates.
 when_to_use: Checking authorized web services or hosts for known CVEs, exposed panels, misconfigurations, and missing security controls after fingerprinting.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Nuclei — Template-Based Security Auditing

@@ -3,6 +3,7 @@ name: paramspider
 description: Passive URL parameter miner that extracts parameterized endpoints from web archives for a target domain.
 when_to_use: Passively collecting historical URLs containing query parameters before active crawling or input validation auditing.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # ParamSpider — Passive Parameter Mining

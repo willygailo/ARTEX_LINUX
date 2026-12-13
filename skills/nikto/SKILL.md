@@ -3,6 +3,7 @@ name: nikto
 description: Classic web server baseline scanner for outdated server headers, default files, HTTP method exposure, and server misconfigurations.
 when_to_use: Performing a quick baseline web server hygiene audit on an authorized HTTP/HTTPS host, especially legacy Apache, Nginx, or IIS servers.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Nikto — Web Server Baseline Audit

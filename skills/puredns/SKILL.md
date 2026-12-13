@@ -3,6 +3,7 @@ name: puredns
 description: Wildcard-safe active DNS bruteforcing and subdomain permutation resolution using puredns, massdns, and alterx.
 when_to_use: Expanding known subdomains via wordlist bruteforcing or smart permutations when passive sources are exhausted and active DNS probing is in scope.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # PureDNS — Wildcard-Safe DNS Bruteforcing & Permutations

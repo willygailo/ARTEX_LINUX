@@ -3,6 +3,7 @@ name: testssl
 description: Comprehensive TLS/SSL configuration auditor checking protocols, cipher suites, certificate chains, HSTS, and cryptographic weaknesses.
 when_to_use: Performing a thorough cryptographic and TLS configuration audit on authorized HTTPS or STARTTLS services after tlsx flags weak or legacy settings.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # testssl — Deep TLS/SSL Security Audit

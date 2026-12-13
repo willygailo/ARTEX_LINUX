@@ -3,6 +3,7 @@ name: tshark
 description: Command-line packet analyzer for inspecting PCAP captures, DNS queries, TLS handshakes, and HTTP metadata in authorized lab environments.
 when_to_use: Analyzing captured PCAP files or diagnosing protocol-level DNS, TLS, and HTTP behavior during authorized security assessments.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # TShark — Packet & Protocol Diagnostics

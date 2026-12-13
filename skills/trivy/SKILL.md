@@ -3,6 +3,7 @@ name: trivy
 description: All-in-one vulnerability, misconfiguration, secret, and SBOM scanner for filesystems, container images, and IaC manifests.
 when_to_use: Auditing local repositories, Dockerfiles, Kubernetes/Terraform manifests, lockfiles, or container images for CVEs and misconfigurations.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Trivy — Container, Dependency & IaC Security Scanner

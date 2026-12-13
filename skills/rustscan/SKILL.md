@@ -3,6 +3,7 @@ name: rustscan
 description: Ultra-fast single-host full-port TCP sweep that automatically forwards discovered ports to nmap.
 when_to_use: Performing a rapid all-65535 TCP port sweep on a single authorized host or small IP set when fast full-port coverage is needed.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # RustScan — Rapid Full-Port TCP Sweep

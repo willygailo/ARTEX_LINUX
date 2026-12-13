@@ -3,6 +3,7 @@ name: semgrep
 description: Multi-language static application security testing (SAST) engine for auditing source code for OWASP security anti-patterns.
 when_to_use: Reviewing authorized source code (JavaScript/TypeScript, Python, Go, Java, PHP, Ruby) for injection sinks, broken access control, insecure crypto, and auth bugs.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Semgrep — Static Code Security Analysis (SAST)

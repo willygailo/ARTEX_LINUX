@@ -3,6 +3,7 @@ name: subfinder
 description: Fast passive subdomain enumeration across public OSINT and certificate sources without touching target infrastructure.
 when_to_use: Starting authorized external domain recon to expand root domains into candidate subdomains before DNS resolution and HTTP probing.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Subfinder — Passive Subdomain Discovery

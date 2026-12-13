@@ -3,6 +3,7 @@ name: netexec
 description: Multi-protocol network configuration and security posture auditor (nxc) for SMB, LDAP, SSH, WinRM, and MSSQL in authorized internal labs.
 when_to_use: Checking SMB signing enforcement, SMBv1 exposure, LDAP signing/channel binding, or service banners across an authorized internal subnet.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # NetExec (nxc) — Internal Protocol Posture Auditing
