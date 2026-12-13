@@ -1,6 +1,6 @@
 # ARTEX Linux — Quick Start
 
-Turnkey Linux (`amd64` / `arm64`) workspace for [ARTEX](https://github.com/RuoJi6/ARTEX) pre-packaged with **39 modular per-tool skills** under [`skills/`](skills/) and a one-command bootstrap script.
+Turnkey Linux (`amd64` / `arm64`) workspace for [ARTEX](https://github.com/RuoJi6/ARTEX) pre-packaged with **40 modular per-tool skills** under [`skills/`](skills/) and a one-command bootstrap script.
 
 ## 1. Clone & Setup
 
@@ -47,5 +47,6 @@ Every tool lives in its own folder (`skills/<tool>/SKILL.md`) so agents only loa
 - **Web, API, Auth, TLS & Traffic Auditing (9):** `nuclei`, `nikto`, `wpscan`, `testssl`, `jwt-tool`, `graphql-cop`, `interactsh`, `dalfox`, `tshark`
 - **Secrets, SAST & SBOM (5):** `gitleaks`, `trufflehog`, `trivy`, `semgrep`, `grype`
 - **Internal Network & AD Auditing (4):** `netexec`, `enum4linux-ng`, `certipy`, `impacket`
+- **Reverse Engineering (1):** `reverse-engineer-anything` ([morluto/rea](https://github.com/morluto/rea) — native binaries, Electron/JS, Android APK, .NET, firmware via `rea` CLI / MCP)
 
 > **Authorized Use Only:** Use ARTEX and these skills strictly within authorized environments, local labs, and legal scope. See [`README.md`](README.md) for upstream documentation and AGPL-3.0 licensing.
