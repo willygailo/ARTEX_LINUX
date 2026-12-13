@@ -197,9 +197,35 @@ ARTEX_LINUX/
 Thanks to everyone helping improve **ARTEX LINUX** and its modular skill ecosystem! Want to add a new per-tool skill (`skills/<tool>/SKILL.md`) or improve `setup.sh`? Pull requests and issues are welcome.
 
 <div align="center">
-  <a href="https://github.com/willygailo/ARTEX_LINUX/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=willygailo/ARTEX_LINUX" alt="ARTEX LINUX Contributors" />
-  </a>
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/willygailo">
+        <img src="https://avatars.githubusercontent.com/u/187465154?v=4&s=100" width="90px;" alt="willygailo" /><br />
+        <sub><b>@willygailo</b></sub>
+      </a><br />
+      <sub>Maintainer · ARTEX Linux</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/RuoJi6/ARTEX">
+        <img src="https://github.com/RuoJi6.png?size=100" width="90px;" alt="RuoJi6" /><br />
+        <sub><b>@RuoJi6</b></sub>
+      </a><br />
+      <sub>Upstream ARTEX</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/morluto/rea">
+        <img src="https://github.com/morluto.png?size=100" width="90px;" alt="morluto" /><br />
+        <sub><b>@morluto</b></sub>
+      </a><br />
+      <sub>REA Skill</sub>
+    </td>
+  </tr>
+</table>
+
+[![View All Contributors](https://img.shields.io/badge/View_Contributor_Graph-GitHub-8B5CF6?style=for-the-badge&logo=github)](https://github.com/willygailo/ARTEX_LINUX/graphs/contributors)
+
 </div>
 
 ---
