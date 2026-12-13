@@ -1,0 +1,52 @@
+# Secrets, certificates & local configuration (NEVER commit)
+.env
+.env.*
+!.env.example
+config.json
+jwt.key
+*.pem
+*.key
+*.cer
+*.crt
+
+# ARTEX runtime data, traffic captures, SQLite stores & logs
+data/
+artex.log
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.pcap
+*.pcapng
+recon/
+results/
+.artex-deploy/
+
+# Scan outputs & backup archives
+*.gnmap
+*.nmap
+*.jsonl
+*.zip
+*.tar.zst
+artex-backup-*
+
+# Large compiled ARTEX binaries & self-update artifacts
+/artex
+/artex.old
+/artex.new
+/artex.failed
+
+# Python & Node caches / environments (e.g., skill helper scripts)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
