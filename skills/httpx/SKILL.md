@@ -3,6 +3,7 @@ name: httpx
 description: Fast multi-purpose HTTP prober for verifying live web services, status codes, page titles, tech stacks, and CDN/TLS metadata.
 when_to_use: Probing resolved subdomains or open ports to identify live HTTP/HTTPS services, detect frameworks/CDNs, and prioritize targets.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # httpx — HTTP Probing & Tech Fingerprinting

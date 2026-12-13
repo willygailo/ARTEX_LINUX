@@ -3,6 +3,7 @@ name: impacket
 description: Python network protocol library utilities for read-only RPC endpoint inventory and Active Directory service configuration auditing.
 when_to_use: Inspecting exposed MSRPC interfaces, SMB server info, or Active Directory delegation/SPN hygiene in an authorized internal lab environment.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Impacket — Read-Only Network Protocol Auditing

@@ -3,6 +3,7 @@ name: grype
 description: Fast SBOM, filesystem, and container image vulnerability scanner that pairs directly with Syft.
 when_to_use: Generating an SBOM with syft and auditing third-party packages or container images for known CVEs and available patches.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Grype — SBOM & Artifact Vulnerability Scanner

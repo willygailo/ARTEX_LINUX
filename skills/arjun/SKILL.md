@@ -3,6 +3,7 @@ name: arjun
 description: HTTP query, form, JSON, and XML parameter discovery tool for finding undocumented input fields on authorized endpoints.
 when_to_use: Identifying undocumented GET, POST, or JSON parameters on API or web endpoints discovered during recon.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Arjun — Hidden HTTP Parameter Discovery

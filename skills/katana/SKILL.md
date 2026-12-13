@@ -3,6 +3,7 @@ name: katana
 description: Fast active web crawler supporting standard HTTP and headless JavaScript rendering to extract URLs, forms, and API endpoints.
 when_to_use: Crawling authorized web applications to discover reachable pages, JavaScript bundles, forms, and query parameters.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Katana — Web & JavaScript Crawler

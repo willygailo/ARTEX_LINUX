@@ -3,6 +3,7 @@ name: kiterunner
 description: Context-aware REST and OpenAPI route discovery tool (kr) that tests realistic HTTP methods, paths, and API conventions.
 when_to_use: Discovering undocumented REST API routes and HTTP methods (GET/POST/PUT/DELETE) on authorized API hosts where standard wordlists fall short.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Kiterunner (kr) — REST & API Route Discovery

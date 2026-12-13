@@ -3,6 +3,7 @@ name: gau
 description: Passive historical URL harvesting from Wayback Machine, Common Crawl, AlienVault OTX, and URLScan, paired with uro deduplication.
 when_to_use: Collecting historical endpoints, legacy API paths, forgotten files, and query parameters passively before active crawling.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # gau — Historical URL Harvesting

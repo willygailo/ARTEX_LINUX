@@ -3,6 +3,7 @@ name: gitleaks
 description: Fast secret and credential scanner for git repositories, commit histories, and extracted source or web bundle directories.
 when_to_use: Auditing local source code, downloaded JavaScript bundles, backups, or git repositories for hardcoded API keys, tokens, and private keys.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Gitleaks — Repository & Directory Secret Scanning

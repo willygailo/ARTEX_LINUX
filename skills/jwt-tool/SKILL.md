@@ -3,6 +3,7 @@ name: jwt-tool
 description: JSON Web Token (JWT) inspection, claim analysis, and cryptographic validation auditing utility.
 when_to_use: Decoding JWT headers/payloads, checking expiration/issuer/audience claims, and verifying token signature enforcement on authorized APIs.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # jwt_tool — JWT Inspection & Validation Auditing

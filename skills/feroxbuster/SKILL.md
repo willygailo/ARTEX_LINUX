@@ -3,6 +3,7 @@ name: feroxbuster
 description: Recursive web content discovery tool with automatic wildcard filtering, link extraction, and configurable recursion depth.
 when_to_use: Exploring nested directory trees on authorized web applications when single-level enumeration misses deeper paths.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Feroxbuster — Recursive Content Discovery

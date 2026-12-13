@@ -3,6 +3,7 @@ name: interactsh
 description: Out-of-band (OOB) DNS and HTTP callback listener for verifying asynchronous or blind server-side interactions in authorized tests.
 when_to_use: Confirming blind outbound DNS/HTTP requests (such as webhook delivery, PDF/image fetchers, or blind SSRF/XXE diagnostics) when no direct response body is returned.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # Interactsh — Out-of-Band (OOB) Callback Verification

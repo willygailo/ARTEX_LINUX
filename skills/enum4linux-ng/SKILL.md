@@ -3,6 +3,7 @@ name: enum4linux-ng
 description: Structured SMB, RPC, and LDAP host configuration auditor for authorized internal networks with YAML and JSON output.
 when_to_use: Inventorying SMB signing posture, OS version, shares, and anonymous access configuration on authorized internal Windows or Samba hosts.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # enum4linux-ng — SMB & Host Configuration Audit

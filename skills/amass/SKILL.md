@@ -3,6 +3,7 @@ name: amass
 description: Deep passive attack-surface, ASN, CIDR, and subdomain discovery using OWASP Amass.
 when_to_use: When subfinder alone is insufficient and you need ASN/organization mapping, certificate/WHOIS linkages, or deeper passive domain graphs.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # OWASP Amass — Attack Surface & ASN Enumeration

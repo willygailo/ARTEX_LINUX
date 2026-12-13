@@ -3,6 +3,7 @@ name: ffuf
 description: High-speed web path, virtual host, and endpoint discovery tool using SecLists wordlists with automatic response calibration.
 when_to_use: Discovering unlinked directories, backup files, virtual hosts, or API routes on authorized web applications.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # ffuf — Fast Web Content & VHost Discovery

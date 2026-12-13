@@ -3,6 +3,7 @@ name: graphql-cop
 description: GraphQL security configuration auditor checking introspection exposure, query batching, field suggestions, and depth/alias limits.
 when_to_use: Auditing an authorized GraphQL endpoint (e.g., /graphql, /api/graphql) for common GraphQL security misconfigurations.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # GraphQL Cop — GraphQL Security Auditor

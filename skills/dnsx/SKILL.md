@@ -3,6 +3,7 @@ name: dnsx
 description: Fast multi-record DNS resolver, wildcard filter, and reverse PTR lookup tool.
 when_to_use: Resolving candidate subdomains into live IPs/CNAMEs, filtering NXDOMAIN/wildcards, or inspecting TXT/MX/NS/SPF records.
 compatibility: Linux/Kali
+mcps: browser
 ---
 
 # dnsx — Fast DNS Resolution & Record Analysis
