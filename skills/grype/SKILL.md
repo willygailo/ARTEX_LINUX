@@ -31,3 +31,11 @@ jq -r '.matches[] | select(.vulnerability.severity=="Critical" or .vulnerability
 
 ## ARTEX Reporting
 - Include exact package name, installed version, CVE ID, and fixed version in `record_fact` / `report_finding` so engineering teams can patch cleanly.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_grype.py`
+  ```bash
+  python3 skills/grype/scripts/run_grype.py run --target "dir:./target-repo" --dry-run
+  python3 skills/grype/scripts/run_grype.py run --target "dir:./target-repo" --outdir recon/grype
+  ```

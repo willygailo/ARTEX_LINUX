@@ -37,3 +37,11 @@ head -n 20 recon/katana_params.txt | dalfox pipe \
 
 ## ARTEX Reporting
 - Record reflected parameters, reflection context (HTML body/attribute/script), and missing CSP headers via `record_fact` / `report_finding` with remediation recommendations.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_dalfox.py`
+  ```bash
+  python3 skills/dalfox/scripts/run_dalfox.py run --target "https://app.example.com/search?q=test" --dry-run
+  python3 skills/dalfox/scripts/run_dalfox.py run --target "https://app.example.com/search?q=test" --outdir recon/dalfox
+  ```

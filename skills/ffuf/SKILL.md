@@ -40,3 +40,11 @@ jq -r '.results[] | "[\(.status)] \(.length)B \(.words)W \(.url)"' recon/ffuf_di
 ## ARTEX Reporting
 - Register confirmed live routes with `insert_assets` (`endpoint`).
 - Record exposed status/metrics endpoints, documentation paths, or restricted (`401`/`403`) admin routes via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_ffuf.py`
+  ```bash
+  python3 skills/ffuf/scripts/run_ffuf.py run --target "https://app.example.com/FUZZ" --dry-run
+  python3 skills/ffuf/scripts/run_ffuf.py run --target "https://app.example.com/FUZZ" --outdir recon/ffuf
+  ```

@@ -38,3 +38,11 @@ grep -Eo '([a-zA-Z0-9_-]+\.)+example\.com' recon/amass_subs.txt | sort -u | anew
 ## ARTEX Reporting
 - Feed confirmed in-scope domains/subdomains and IPs into `insert_assets`.
 - Log discovered ASNs, netblocks, and third-party CNAME targets (potential dangling DNS) via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_amass.py`
+  ```bash
+  python3 skills/amass/scripts/run_amass.py run --target "example.com" --dry-run
+  python3 skills/amass/scripts/run_amass.py run --target "example.com" --outdir recon/amass
+  ```

@@ -35,3 +35,11 @@ puredns resolve recon/perms.txt \
 ## ARTEX Reporting
 - Merge newly discovered hostnames with `anew recon/live_subs.txt`, probe with `httpx`, and register confirmed hosts via `insert_assets`.
 - Note wildcard DNS behavior or newly uncovered dev/staging/internal subdomains via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_puredns.py`
+  ```bash
+  python3 skills/puredns/scripts/run_puredns.py run --target "example.com" --dry-run
+  python3 skills/puredns/scripts/run_puredns.py run --target "example.com" --outdir recon/puredns
+  ```

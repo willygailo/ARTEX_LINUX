@@ -32,3 +32,11 @@ r2 -q -c 'aa; pdf @ main' target_bin | head -n 80
 
 ## ARTEX Reporting
 - Pair with `reverse-engineer-anything` (`rea`) for deep multi-file reconstruction, and document missing hardening flags (no PIE/NX/Canary/Full RELRO) or unsafe native imports via `record_fact` / `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_radare2.py`
+  ```bash
+  python3 skills/radare2/scripts/run_radare2.py run --target "./target_bin" --dry-run
+  python3 skills/radare2/scripts/run_radare2.py run --target "./target_bin" --outdir recon/radare2
+  ```

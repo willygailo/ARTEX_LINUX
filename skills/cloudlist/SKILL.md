@@ -32,3 +32,11 @@ jq -r '"\(.provider) | \(.service) | \(.hostname // .ip)"' recon/cloudlist.jsonl
 ## ARTEX Reporting
 - Register discovered cloud domains and public IPs via `insert_assets`.
 - Feed discovered cloud hostnames into `dnsx` and `httpx` to detect orphaned/unmonitored endpoints and log findings via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_cloudlist.py`
+  ```bash
+  python3 skills/cloudlist/scripts/run_cloudlist.py run --target "all" --dry-run
+  python3 skills/cloudlist/scripts/run_cloudlist.py run --target "all" --outdir recon/cloudlist
+  ```

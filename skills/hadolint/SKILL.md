@@ -34,3 +34,11 @@ jq -r '.[] | "[\(.level)] \(.code) @ \(.file):\(.line) — \(.message)"' recon/h
 
 ## ARTEX Reporting
 - Record container hardening gaps (`USER root`, unpinned base images, `curl | sh` build steps, exposed build secrets) via `record_fact` / `report_finding` with exact `Dockerfile:line` citations.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_hadolint.py`
+  ```bash
+  python3 skills/hadolint/scripts/run_hadolint.py run --target "./Dockerfile" --dry-run
+  python3 skills/hadolint/scripts/run_hadolint.py run --target "./Dockerfile" --outdir recon/hadolint
+  ```

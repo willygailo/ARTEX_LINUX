@@ -34,3 +34,11 @@ jq -r '"[\(.response_code)] \(.url) — \(.title // "no title") -> \(.file_name)
 
 ## ARTEX Reporting
 - Use captured page titles, status codes, and visual triage clues to prioritize login portals, dashboards, and default web interfaces via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_gowitness.py`
+  ```bash
+  python3 skills/gowitness/scripts/run_gowitness.py run --target "https://app.example.com" --dry-run
+  python3 skills/gowitness/scripts/run_gowitness.py run --target "https://app.example.com" --outdir recon/gowitness
+  ```

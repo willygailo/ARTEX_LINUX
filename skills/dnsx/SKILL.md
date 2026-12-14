@@ -38,3 +38,11 @@ dnsx -l recon/ips.txt -ptr -resp -silent -o recon/ptr.txt
 ## ARTEX Reporting
 - Register live subdomains and resolved IPs with `insert_assets`.
 - Record dangling CNAME candidates, internal IP leaks in public DNS (RFC1918), or missing DMARC/SPF controls via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_dnsx.py`
+  ```bash
+  python3 skills/dnsx/scripts/run_dnsx.py run --target "recon/subdomains_raw.txt" --dry-run
+  python3 skills/dnsx/scripts/run_dnsx.py run --target "recon/subdomains_raw.txt" --outdir recon/dnsx
+  ```

@@ -39,3 +39,11 @@ aws cloudtrail describe-trails --no-cli-pager --output json \
 
 ## ARTEX Reporting
 - Record exposed security groups (e.g., `0.0.0.0/0` on SSH/RDP/DB ports), buckets missing Block Public Access, and disabled CloudTrail logging via `record_fact` / `report_finding` with exact resource ARNs/IDs.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_aws_audit.py`
+  ```bash
+  python3 skills/aws-audit/scripts/run_aws_audit.py run --target "identity" --dry-run
+  python3 skills/aws-audit/scripts/run_aws_audit.py run --target "identity" --outdir recon/aws-audit
+  ```

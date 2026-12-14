@@ -33,3 +33,11 @@ wafw00f -i recon/live_urls.txt -f json -o recon/waf_batch.json
 
 ## ARTEX Reporting
 - Record detected WAF/CDN vendor and protection behavior via `record_fact` so other workers automatically adapt their request rates.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_wafw00f.py`
+  ```bash
+  python3 skills/wafw00f/scripts/run_wafw00f.py run --target "https://app.example.com" --dry-run
+  python3 skills/wafw00f/scripts/run_wafw00f.py run --target "https://app.example.com" --outdir recon/wafw00f
+  ```

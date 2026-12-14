@@ -33,3 +33,11 @@ jq '{
 ## ARTEX Reporting
 - Merge discovered hostnames with `subfinder`/`amass` outputs and resolve with `dnsx` before calling `insert_assets`.
 - Record public metadata exposure and domain footprint observations via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_theharvester.py`
+  ```bash
+  python3 skills/theharvester/scripts/run_theharvester.py run --target "example.com" --dry-run
+  python3 skills/theharvester/scripts/run_theharvester.py run --target "example.com" --outdir recon/theharvester
+  ```

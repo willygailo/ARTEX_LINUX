@@ -32,3 +32,11 @@ jq -r '.[] | "[\(.RuleID)] \(.File):\(.StartLine) (commit: \(.Commit // "dir"))"
 ## ARTEX Reporting
 - Verify whether any detected token is a real credential vs. a test placeholder or public client ID before reporting.
 - Record verified secret exposures via `record_fact` or `report_finding` with file path, line number, and rule ID (keep raw secret values redacted in summaries).
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_gitleaks.py`
+  ```bash
+  python3 skills/gitleaks/scripts/run_gitleaks.py run --target "./recon/js" --dry-run
+  python3 skills/gitleaks/scripts/run_gitleaks.py run --target "./recon/js" --outdir recon/gitleaks
+  ```

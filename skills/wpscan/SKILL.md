@@ -36,3 +36,11 @@ jq -r '{
 ## ARTEX Reporting
 - Register WordPress endpoints (`/wp-json/`, `/xmlrpc.php`, `/wp-login.php`) via `insert_assets`.
 - Record plugin/theme versions, exposed user lists, and debug/backup files via `record_fact`, and verify any CVE before calling `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_wpscan.py`
+  ```bash
+  python3 skills/wpscan/scripts/run_wpscan.py run --target "https://wp.example.com" --dry-run
+  python3 skills/wpscan/scripts/run_wpscan.py run --target "https://wp.example.com" --outdir recon/wpscan
+  ```

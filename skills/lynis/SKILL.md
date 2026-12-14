@@ -30,3 +30,11 @@ lynis audit system --quick --no-colors --pentest --tests-from-group ssh,authenti
 
 ## ARTEX Reporting
 - Record the `hardening_index`, high-impact `warning[]` entries (SSH root login, weak sysctls, outdated kernel/packages, world-writable dirs), and prioritized remediation actions via `record_fact` / `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_lynis.py`
+  ```bash
+  python3 skills/lynis/scripts/run_lynis.py run --target "system" --dry-run
+  python3 skills/lynis/scripts/run_lynis.py run --target "system" --outdir recon/lynis
+  ```

@@ -38,3 +38,11 @@ jwt_tool -t https://api.example.com/v1/me \
 ## ARTEX Reporting
 - Record token structure, issuer/JWKS endpoints, and missing claim checks via `record_fact`.
 - Confirm any broken signature or claim validation with a clean reproducible request/response pair before calling `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_jwt_tool.py`
+  ```bash
+  python3 skills/jwt-tool/scripts/run_jwt_tool.py run --target "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signature" --dry-run
+  python3 skills/jwt-tool/scripts/run_jwt_tool.py run --target "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signature" --outdir recon/jwt-tool
+  ```

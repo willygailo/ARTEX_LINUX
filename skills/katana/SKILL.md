@@ -34,3 +34,11 @@ wc -l recon/katana_urls.txt recon/katana_params.txt
 ## ARTEX Reporting
 - Register discovered API routes and application endpoints with `insert_assets` (`endpoint`).
 - Feed JS endpoints into `api-recon`, parameterized URLs into `arjun`/`dalfox`, and notable routes (e.g., `/swagger`, `/graphql`, `/admin`) into `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_katana.py`
+  ```bash
+  python3 skills/katana/scripts/run_katana.py run --target "https://app.example.com" --dry-run
+  python3 skills/katana/scripts/run_katana.py run --target "https://app.example.com" --outdir recon/katana
+  ```

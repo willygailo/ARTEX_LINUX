@@ -40,3 +40,11 @@ tshark -r capture.pcap -q -z io,phs | head -n 40
 ## ARTEX Reporting
 - Register newly observed hosts, SNI domains, or internal endpoints via `insert_assets`.
 - Log cleartext protocol usage (unencrypted HTTP/FTP/Telnet/LDAP), legacy TLS versions, or unexpected outbound beacons via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_tshark.py`
+  ```bash
+  python3 skills/tshark/scripts/run_tshark.py run --target "recon/capture.pcap" --dry-run
+  python3 skills/tshark/scripts/run_tshark.py run --target "recon/capture.pcap" --outdir recon/tshark
+  ```

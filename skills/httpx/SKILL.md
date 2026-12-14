@@ -36,3 +36,11 @@ jq -r 'select(.status_code == 200 or .status_code == 401 or .status_code == 403)
 ## ARTEX Reporting
 - Register live web apps/services with `insert_assets` (`service` / `app`).
 - Record detected frameworks, admin panels (401/403), unusual titles, and CDN bypass candidates via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_httpx.py`
+  ```bash
+  python3 skills/httpx/scripts/run_httpx.py run --target "recon/live_subs.txt" --dry-run
+  python3 skills/httpx/scripts/run_httpx.py run --target "recon/live_subs.txt" --outdir recon/httpx
+  ```

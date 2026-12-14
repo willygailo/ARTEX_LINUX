@@ -39,3 +39,11 @@ jq -r 'select(.type=="response") | "[\(.status)] \(.content_length)B \(.url)"' r
 ## ARTEX Reporting
 - Register newly discovered nested directories and files via `insert_assets` (`endpoint`).
 - Note exposed configuration, documentation, or administrative subtrees via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_feroxbuster.py`
+  ```bash
+  python3 skills/feroxbuster/scripts/run_feroxbuster.py run --target "https://app.example.com" --dry-run
+  python3 skills/feroxbuster/scripts/run_feroxbuster.py run --target "https://app.example.com" --outdir recon/feroxbuster
+  ```

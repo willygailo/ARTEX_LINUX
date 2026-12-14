@@ -36,3 +36,11 @@ jq -r '.server_scan_results[] | {
 
 ## ARTEX Reporting
 - Report deprecated TLS 1.0/1.1 acceptance, untrusted/expired certificate chains, or ROBOT/Heartbleed/renegotiation weaknesses via `record_fact` / `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_sslyze.py`
+  ```bash
+  python3 skills/sslyze/scripts/run_sslyze.py run --target "app.example.com:443" --dry-run
+  python3 skills/sslyze/scripts/run_sslyze.py run --target "app.example.com:443" --outdir recon/sslyze
+  ```

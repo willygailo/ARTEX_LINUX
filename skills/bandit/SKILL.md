@@ -32,3 +32,11 @@ jq -r '.results[] | "[\(.issue_severity)/\(.issue_confidence)] \(.test_id) (\(.t
 
 ## ARTEX Reporting
 - Read the exact flagged lines to confirm user-input reachability before calling `report_finding`, and record verified issues with concrete Python remediation snippets.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_bandit.py`
+  ```bash
+  python3 skills/bandit/scripts/run_bandit.py run --target "./target-repo" --dry-run
+  python3 skills/bandit/scripts/run_bandit.py run --target "./target-repo" --outdir recon/bandit
+  ```

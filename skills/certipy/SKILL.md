@@ -38,3 +38,11 @@ jq '{
 
 ## ARTEX Reporting
 - Register discovered Enterprise CAs via `insert_assets` and document flagged template/CA misconfigurations via `record_fact` / `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_certipy.py`
+  ```bash
+  python3 skills/certipy/scripts/run_certipy.py run --target "10.0.0.10" --dry-run
+  python3 skills/certipy/scripts/run_certipy.py run --target "10.0.0.10" --outdir recon/certipy
+  ```

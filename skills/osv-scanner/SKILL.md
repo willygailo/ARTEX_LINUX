@@ -30,3 +30,11 @@ jq -r '.results[]? | .source.path as $src | .packages[]? | .package as $pkg | .v
 ## ARTEX Reporting
 - Note that `osv-scanner` returns exit code `1` when vulnerabilities are found (`|| true` prevents false shell failure).
 - Group CVEs by package and include lockfile path, installed version, and advisory ID in `record_fact` / `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_osv_scanner.py`
+  ```bash
+  python3 skills/osv-scanner/scripts/run_osv_scanner.py run --target "./target-repo" --dry-run
+  python3 skills/osv-scanner/scripts/run_osv_scanner.py run --target "./target-repo" --outdir recon/osv-scanner
+  ```

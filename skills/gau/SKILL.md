@@ -37,3 +37,11 @@ httpx -l recon/gau_interesting.txt -silent -sc -cl -title -rl 30 -o recon/gau_li
 ## ARTEX Reporting
 - Only register **verified live** endpoints (confirmed via `httpx`) with `insert_assets`.
 - Log exposed backup files, deprecated API versions (`/v1/`), or sensitive historical parameters with `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_gau.py`
+  ```bash
+  python3 skills/gau/scripts/run_gau.py run --target "example.com" --dry-run
+  python3 skills/gau/scripts/run_gau.py run --target "example.com" --outdir recon/gau
+  ```

@@ -29,3 +29,11 @@ jq -r '"\(.input) | cdn=\(.cdn) waf=\(.waf) cloud=\(.cloud) provider=\(.cdn_name
 ## ARTEX Reporting
 - Record detected CDN/WAF/cloud providers (`Cloudflare`, `Akamai`, `CloudFront`, `Fastly`, `AWS`, `GCP`, `Azure`) via `record_fact`.
 - Feed filtered non-CDN authorized IPs into `naabu` / `nmap` / `tlsx`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_cdncheck.py`
+  ```bash
+  python3 skills/cdncheck/scripts/run_cdncheck.py run --target "recon/ips.txt" --dry-run
+  python3 skills/cdncheck/scripts/run_cdncheck.py run --target "recon/ips.txt" --outdir recon/cdncheck
+  ```

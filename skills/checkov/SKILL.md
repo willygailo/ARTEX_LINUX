@@ -30,3 +30,11 @@ jq -r '[if type=="array" then .[] else . end] | .[].results.failed_checks[]? | "
 
 ## ARTEX Reporting
 - Prioritize exposed public storage/network rules, privileged containers (`privileged: true`, root UID, `hostNetwork`), and unpinned/over-privileged GitHub Actions workflows via `record_fact` / `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_checkov.py`
+  ```bash
+  python3 skills/checkov/scripts/run_checkov.py run --target "./infra" --dry-run
+  python3 skills/checkov/scripts/run_checkov.py run --target "./infra" --outdir recon/checkov
+  ```

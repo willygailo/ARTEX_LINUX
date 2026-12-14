@@ -29,3 +29,11 @@ jq -r '"\(.timestamp) [\(.protocol)] from=\(."remote-address") full_id=\(."full-
 
 ## ARTEX Reporting
 - Include the exact callback timestamp, protocol (`dns`/`http`), source IP (`remote-address`), and triggering request in `record_fact` or `report_finding` as verifiable proof.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_interactsh.py`
+  ```bash
+  python3 skills/interactsh/scripts/run_interactsh.py run --target "45" --dry-run
+  python3 skills/interactsh/scripts/run_interactsh.py run --target "45" --outdir recon/interactsh
+  ```

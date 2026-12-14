@@ -33,3 +33,11 @@ head -n 50 recon/vol_pstree.txt recon/vol_netscan.txt 2>/dev/null || true
 
 ## ARTEX Reporting
 - Summarize suspicious parent-child process trees, unexpected outbound sockets, and anomalous command lines via `record_fact` / `report_finding` with PIDs, timestamps, and plugin output excerpts.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_volatility.py`
+  ```bash
+  python3 skills/volatility/scripts/run_volatility.py run --target "memory.raw" --dry-run
+  python3 skills/volatility/scripts/run_volatility.py run --target "memory.raw" --outdir recon/volatility
+  ```

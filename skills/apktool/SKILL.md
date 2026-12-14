@@ -37,3 +37,11 @@ grep -Eo 'android\.permission\.[A-Z0-9_]+' recon/apktool_out/AndroidManifest.xml
 
 ## ARTEX Reporting
 - Document manifest misconfigurations, custom URL schemes/deep links, and exposed exported components via `record_fact` / `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_apktool.py`
+  ```bash
+  python3 skills/apktool/scripts/run_apktool.py run --target "target.apk" --dry-run
+  python3 skills/apktool/scripts/run_apktool.py run --target "target.apk" --outdir recon/apktool
+  ```

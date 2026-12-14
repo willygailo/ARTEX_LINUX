@@ -32,3 +32,11 @@ mitmdump -nr recon/session.flow --set hardump=recon/session.har >/dev/null
 
 ## ARTEX Reporting
 - Register newly observed API routes, headers, and backend hosts via `insert_assets` and document auth/cookie/header anomalies via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_mitmproxy.py`
+  ```bash
+  python3 skills/mitmproxy/scripts/run_mitmproxy.py run --target "recon/session.flow" --dry-run
+  python3 skills/mitmproxy/scripts/run_mitmproxy.py run --target "recon/session.flow" --outdir recon/mitmproxy
+  ```

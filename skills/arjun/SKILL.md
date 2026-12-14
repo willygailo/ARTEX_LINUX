@@ -31,3 +31,11 @@ arjun -i recon/api_targets.txt -m GET -t 5 --stable -oJ recon/arjun_batch.json
 
 ## ARTEX Reporting
 - Update discovered endpoint parameter schemas via `insert_assets` and document newly uncovered parameters (e.g., `debug`, `role`, `filter`, `callback`) with `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_arjun.py`
+  ```bash
+  python3 skills/arjun/scripts/run_arjun.py run --target "https://api.example.com/v1/search" --dry-run
+  python3 skills/arjun/scripts/run_arjun.py run --target "https://api.example.com/v1/search" --outdir recon/arjun
+  ```

@@ -39,3 +39,11 @@ jq -r '"[\(.info.severity)] \(.["template-id"]) -> \(.["matched-at"])"' recon/nu
 ## ARTEX Reporting
 - Validate template hits manually (e.g., via `curl` through `127.0.0.1:8788` so traffic evidence is captured) before calling `report_finding`.
 - Record informational findings (headers, panels, version disclosures) with `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_nuclei.py`
+  ```bash
+  python3 skills/nuclei/scripts/run_nuclei.py run --target "https://app.example.com" --dry-run
+  python3 skills/nuclei/scripts/run_nuclei.py run --target "https://app.example.com" --outdir recon/nuclei
+  ```

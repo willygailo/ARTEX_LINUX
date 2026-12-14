@@ -30,3 +30,11 @@ jq -r '"\(.ip):\(.port) (\(.host // "no-host")) [\(.source)]"' recon/uncover.jso
 ## ARTEX Reporting
 - Verify passive results against active DNS/HTTP (`dnsx` / `httpx`) before adding live assets via `insert_assets`.
 - Log newly surfaced IPs, shadow subdomains, and non-standard exposed ports via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_uncover.py`
+  ```bash
+  python3 skills/uncover/scripts/run_uncover.py run --target "ssl:"example.com"" --dry-run
+  python3 skills/uncover/scripts/run_uncover.py run --target "ssl:"example.com"" --outdir recon/uncover
+  ```

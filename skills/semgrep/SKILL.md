@@ -34,3 +34,11 @@ jq -r '.results[] | "[\(.extra.severity)] \(.check_id) @ \(.path):\(.start.line)
 ## ARTEX Reporting
 - Read the exact flagged source lines to confirm reachability and rule out dead/test code before reporting.
 - Record verified code weaknesses with exact file path, line range, and remediation advice via `record_fact` or `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_semgrep.py`
+  ```bash
+  python3 skills/semgrep/scripts/run_semgrep.py run --target "./target-repo" --dry-run
+  python3 skills/semgrep/scripts/run_semgrep.py run --target "./target-repo" --outdir recon/semgrep
+  ```

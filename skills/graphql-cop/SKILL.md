@@ -35,3 +35,11 @@ jq -r '.[] | select(.result == true) | "[\(.severity)] \(.title) — \(.descript
 ## ARTEX Reporting
 - Register confirmed GraphQL endpoints via `insert_assets` (`endpoint`).
 - Record enabled introspection, exposed GraphiQL playgrounds, and missing query cost/batching limits via `record_fact` or `report_finding` with HTTP proof.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_graphql_cop.py`
+  ```bash
+  python3 skills/graphql-cop/scripts/run_graphql_cop.py run --target "https://api.example.com/graphql" --dry-run
+  python3 skills/graphql-cop/scripts/run_graphql_cop.py run --target "https://api.example.com/graphql" --outdir recon/graphql-cop
+  ```

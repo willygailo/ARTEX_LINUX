@@ -31,3 +31,11 @@ head -n 100 recon/paramspider_clean.txt | httpx -silent -sc -cl -title -rl 30 -o
 ## ARTEX Reporting
 - Register verified live endpoints via `insert_assets` (`endpoint`).
 - Note recurring parameter patterns (IDs, redirect URLs, file/template selectors, filter keys) in `record_fact` for targeted code/validation review.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_paramspider.py`
+  ```bash
+  python3 skills/paramspider/scripts/run_paramspider.py run --target "example.com" --dry-run
+  python3 skills/paramspider/scripts/run_paramspider.py run --target "example.com" --outdir recon/paramspider
+  ```

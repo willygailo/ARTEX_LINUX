@@ -34,3 +34,11 @@ shodan domain example.com | head -n 60
 ## ARTEX Reporting
 - Treat Shodan hits as passive leads—confirm liveness before `insert_assets` and confirm actual patch state before calling `report_finding`.
 - Record open ports, service banners, and historical exposures via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_shodan.py`
+  ```bash
+  python3 skills/shodan/scripts/run_shodan.py run --target "203.0.113.10" --dry-run
+  python3 skills/shodan/scripts/run_shodan.py run --target "203.0.113.10" --outdir recon/shodan
+  ```

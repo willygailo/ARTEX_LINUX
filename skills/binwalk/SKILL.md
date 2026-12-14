@@ -32,3 +32,11 @@ find recon/fw_extract -maxdepth 5 \( -name '*.conf' -o -name '*.pem' -o -name '*
 
 ## ARTEX Reporting
 - Feed extracted web/config trees into `gitleaks`, `semgrep`, or `trivy` for secret and CVE auditing, and record firmware architecture, OS/service versions, and misconfigurations via `record_fact` / `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_binwalk.py`
+  ```bash
+  python3 skills/binwalk/scripts/run_binwalk.py run --target "firmware.bin" --dry-run
+  python3 skills/binwalk/scripts/run_binwalk.py run --target "firmware.bin" --outdir recon/binwalk
+  ```

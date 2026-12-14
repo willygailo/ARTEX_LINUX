@@ -34,3 +34,11 @@ rustscan -a 203.0.113.10 -r 8000-10000 -b 500 --greppable
 ## ARTEX Reporting
 - Record every confirmed open port and Nmap-identified service via `insert_assets`.
 - Log unexpected high-numbered services (e.g., debug servers, admin panels, container APIs) with `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_rustscan.py`
+  ```bash
+  python3 skills/rustscan/scripts/run_rustscan.py run --target "203.0.113.10" --dry-run
+  python3 skills/rustscan/scripts/run_rustscan.py run --target "203.0.113.10" --outdir recon/rustscan
+  ```

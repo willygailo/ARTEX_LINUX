@@ -30,3 +30,11 @@ jq -r '"[\(.DetectorName)] verified=\(.Verified) file=\(.SourceMetadata.Data.Fil
 ## ARTEX Reporting
 - Filter out public/non-sensitive client keys (e.g., Firebase public web API keys, Sentry DSNs, public Mapbox tokens) before escalating.
 - Document confirmed exposed secrets via `record_fact` / `report_finding` with exact file path and detector type.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_trufflehog.py`
+  ```bash
+  python3 skills/trufflehog/scripts/run_trufflehog.py run --target "./recon/js" --dry-run
+  python3 skills/trufflehog/scripts/run_trufflehog.py run --target "./recon/js" --outdir recon/trufflehog
+  ```

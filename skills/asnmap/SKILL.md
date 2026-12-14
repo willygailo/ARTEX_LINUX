@@ -32,3 +32,11 @@ jq -r '"\(.as_number) | \(.as_name) | \(.as_range // [] | join(", "))"' recon/as
 ## ARTEX Reporting
 - Register verified in-scope IP ranges and cloud/hosting ownership details via `record_fact`.
 - Hand off confirmed non-CDN IP blocks to `cdncheck` and `naabu` for further scoping.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_asnmap.py`
+  ```bash
+  python3 skills/asnmap/scripts/run_asnmap.py run --target "example.com" --dry-run
+  python3 skills/asnmap/scripts/run_asnmap.py run --target "example.com" --outdir recon/asnmap
+  ```

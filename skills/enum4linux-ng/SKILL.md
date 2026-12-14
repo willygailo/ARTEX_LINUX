@@ -32,3 +32,11 @@ jq '{os: .os_info, smb: .smb_dialects, shares: (.shares // {} | keys)}' recon/en
 ## ARTEX Reporting
 - Register host OS, SMB dialect, and share inventory via `insert_assets`.
 - Document misconfigurations such as anonymous/null session access, SMBv1 enabled, unsigned SMB, or weak domain password policies via `record_fact` / `report_finding` with remediation recommendations.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_enum4linux_ng.py`
+  ```bash
+  python3 skills/enum4linux-ng/scripts/run_enum4linux_ng.py run --target "10.0.0.10" --dry-run
+  python3 skills/enum4linux-ng/scripts/run_enum4linux_ng.py run --target "10.0.0.10" --outdir recon/enum4linux-ng
+  ```

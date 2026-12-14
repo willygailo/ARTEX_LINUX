@@ -35,3 +35,11 @@ nxc ssh recon/internal_hosts.txt -t 10 | tee recon/nxc_ssh.txt
 ## ARTEX Reporting
 - Register discovered internal hosts, OS versions, and services via `insert_assets`.
 - Report hosts with SMB signing disabled, SMBv1 enabled, or missing LDAP signing/channel binding via `record_fact` / `report_finding` alongside GPO remediation steps.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_netexec.py`
+  ```bash
+  python3 skills/netexec/scripts/run_netexec.py run --target "10.0.0.10" --dry-run
+  python3 skills/netexec/scripts/run_netexec.py run --target "10.0.0.10" --outdir recon/netexec
+  ```

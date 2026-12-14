@@ -29,3 +29,11 @@ jq -r '.[] | "\(.SourceFile) | author=\(.Author // .Creator // "-") | software=\
 
 ## ARTEX Reporting
 - Record leaked internal software versions (e.g., outdated PDF generators, internal CMS/Office versions), employee naming patterns, or unintended GPS/path disclosures via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_exiftool.py`
+  ```bash
+  python3 skills/exiftool/scripts/run_exiftool.py run --target "recon/docs/" --dry-run
+  python3 skills/exiftool/scripts/run_exiftool.py run --target "recon/docs/" --outdir recon/exiftool
+  ```

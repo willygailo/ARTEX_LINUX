@@ -31,3 +31,11 @@ gitleaks detect --no-git --source recon/jadx_out --redact --report-format json -
 ## ARTEX Reporting
 - Register newly discovered mobile backend API domains/endpoints via `insert_assets`.
 - Log disabled TLS certificate verification, unsafe WebView bridges, hardcoded credentials, or weak crypto via `record_fact` / `report_finding` with exact Java class & line references.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_jadx.py`
+  ```bash
+  python3 skills/jadx/scripts/run_jadx.py run --target "target.apk" --dry-run
+  python3 skills/jadx/scripts/run_jadx.py run --target "target.apk" --outdir recon/jadx
+  ```

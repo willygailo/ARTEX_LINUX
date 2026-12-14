@@ -43,3 +43,11 @@ subfinder -d example.com -silent -max-time 2 \
 ## ARTEX Reporting
 - Verify live DNS resolution (`dnsx`) before bulk calling `insert_assets` (`subdomain`).
 - Record discovery counts and interesting naming patterns (e.g., `admin.*`, `api.*`, `staging.*`) with `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_subfinder.py`
+  ```bash
+  python3 skills/subfinder/scripts/run_subfinder.py run --target "example.com" --dry-run
+  python3 skills/subfinder/scripts/run_subfinder.py run --target "example.com" --outdir recon/subfinder
+  ```

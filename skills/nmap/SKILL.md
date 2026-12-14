@@ -42,3 +42,11 @@ grep '/open/' recon/nmap_targeted.gnmap | head -n 30
 ## ARTEX Reporting
 - Register every open service (`ip` + `port` + `service` + `version`) via `insert_assets`.
 - Log outdated versions, exposed admin/database ports (Redis, Elasticsearch, MongoDB, Postgres, SMB), and banner disclosures via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_nmap.py`
+  ```bash
+  python3 skills/nmap/scripts/run_nmap.py run --target "203.0.113.10" --dry-run
+  python3 skills/nmap/scripts/run_nmap.py run --target "203.0.113.10" --outdir recon/nmap
+  ```

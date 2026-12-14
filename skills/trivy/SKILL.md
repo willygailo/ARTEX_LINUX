@@ -34,3 +34,11 @@ jq -r '.Results[]? | .Target as $t | .Vulnerabilities[]? | "[\(.Severity)] \($t)
 ## ARTEX Reporting
 - Group duplicate CVEs by package/component and include `InstalledVersion` + `FixedVersion` in `record_fact` / `report_finding`.
 - Pair with `syft` + `grype` when cross-checking SBOM coverage.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_trivy.py`
+  ```bash
+  python3 skills/trivy/scripts/run_trivy.py run --target "./target-repo" --dry-run
+  python3 skills/trivy/scripts/run_trivy.py run --target "./target-repo" --outdir recon/trivy
+  ```

@@ -35,3 +35,11 @@ gcloud storage buckets list --format=json \
 
 ## ARTEX Reporting
 - Document public IAM bindings, overly permissive ingress firewall rules, and buckets lacking Uniform Bucket-Level Access or Public Access Prevention via `record_fact` / `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_gcloud_audit.py`
+  ```bash
+  python3 skills/gcloud-audit/scripts/run_gcloud_audit.py run --target "config" --dry-run
+  python3 skills/gcloud-audit/scripts/run_gcloud_audit.py run --target "config" --outdir recon/gcloud-audit
+  ```

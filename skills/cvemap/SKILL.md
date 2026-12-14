@@ -29,3 +29,11 @@ cvemap -p wordpress -kev -l 20 -silent
 
 ## ARTEX Reporting
 - Use `cvemap` outputs to prioritize which `nuclei` templates or version checks to verify next, and cite verified CVSS/EPSS/KEV metrics in `record_fact` / `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_cvemap.py`
+  ```bash
+  python3 skills/cvemap/scripts/run_cvemap.py run --target "nginx" --dry-run
+  python3 skills/cvemap/scripts/run_cvemap.py run --target "nginx" --outdir recon/cvemap
+  ```

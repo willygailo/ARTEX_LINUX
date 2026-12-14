@@ -34,3 +34,11 @@ jq -r '.[] | "\(.target) [\(.http_status)] -> \(.plugins | keys | join(", "))"' 
 
 ## ARTEX Reporting
 - Update service/application metadata via `insert_assets` and log exact software versions, missing security headers, and cookie flags (`HttpOnly`, `Secure`, `SameSite`) via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_whatweb.py`
+  ```bash
+  python3 skills/whatweb/scripts/run_whatweb.py run --target "https://app.example.com" --dry-run
+  python3 skills/whatweb/scripts/run_whatweb.py run --target "https://app.example.com" --outdir recon/whatweb
+  ```

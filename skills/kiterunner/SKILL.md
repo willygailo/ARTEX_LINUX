@@ -38,3 +38,11 @@ head -n 40 recon/kr_api.json
 ## ARTEX Reporting
 - Register verified API routes and allowed HTTP methods via `insert_assets` (`endpoint`).
 - Pair with `api-recon` (for JS bundle analysis) and `arjun` (for hidden parameter discovery on newly found API endpoints).
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_kiterunner.py`
+  ```bash
+  python3 skills/kiterunner/scripts/run_kiterunner.py run --target "https://api.example.com" --dry-run
+  python3 skills/kiterunner/scripts/run_kiterunner.py run --target "https://api.example.com" --outdir recon/kiterunner
+  ```

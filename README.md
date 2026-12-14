@@ -30,7 +30,7 @@
 | Pillar | Capabilities |
 | :--- | :--- |
 | 🧠 **Dual-Graph AI Engine** | Separates **Asset Graph** (global deduplicated domains, subdomains, IPs, services, endpoints) from **Exploration Graph** (per-task goals, intents, facts, findings, and lineage) so planner and worker agents collaborate systematically. |
-| 🧩 **64 Modular Per-Tool Skills** | Every CLI tool lives in its own isolated folder (`skills/<tool>/SKILL.md`) with strict scope boundaries, rate limits, 120s/2048 MiB resource guardrails, and structured JSON/jq parsing—toggleable per agent in **System → Skills**. |
+| 🧩 **64 Complete Per-Tool Skills** | Every CLI tool lives in its own isolated folder (`skills/<tool>/`) with `SKILL.md`, a deep `reference.md` manual, and an executable Python 3 `scripts/run_<tool>.py` wrapper/parser (`--dry-run`, `run`, `parse`)—toggleable per agent in **System → Skills**. |
 | ⚡ **One-Command Bootstrap (`setup.sh`)** | Auto-detects `linux-amd64` / `linux-arm64`, downloads the latest official `RuoJi6/ARTEX` release binary, verifies `SHA256SUMS`, provisions PostgreSQL 16 via Docker Compose, and creates `chmod 600` local configs with zero leaked secrets. |
 | 🔍 **MITM Traffic Recording & Guardrails** | Built-in recording proxy (`127.0.0.1:8788`), interactive human-in-the-loop approval gates, manual vulnerability retesting (`retester`), and AI finding deduplication/unified reporting. |
 | 🤖 **Multi-LLM Flexibility** | Works with **NVIDIA NIM (`build.nvidia.com`)**, **OpenAI**, **Anthropic**, **Gemini**, and **Ollama Cloud** via `.env` or live multi-profile pools inside the Web UI. |
@@ -177,7 +177,7 @@ flowchart LR
 ARTEX_LINUX/
 ├── assets/
 │   └── banner.svg          # Hero README banner
-├── skills/                 # 64 modular per-tool skill folders (<tool>/SKILL.md)
+├── skills/                 # 64 complete per-tool folders (SKILL.md + reference.md + scripts/)
 ├── setup.sh                # One-command Linux bootstrap (amd64/arm64 + SHA256 verify)
 ├── run-artex.sh            # PATH-hardened launcher loading .env -> start.sh
 ├── start.sh                # Official supervisor script (handles self-update exit 75)

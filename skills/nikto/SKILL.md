@@ -35,3 +35,11 @@ jq -r '.vulnerabilities[]? | "[\(.id)] \(.method) \(.url) — \(.msg)"' recon/ni
 ## ARTEX Reporting
 - Confirm non-trivial Nikto alerts with a direct HTTP check before calling `report_finding` (Nikto can false-positive on custom 200 error pages).
 - Log missing security headers (`CSP`, `HSTS`, `X-Frame-Options`) and server version banners via `record_fact`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_nikto.py`
+  ```bash
+  python3 skills/nikto/scripts/run_nikto.py run --target "https://app.example.com" --dry-run
+  python3 skills/nikto/scripts/run_nikto.py run --target "https://app.example.com" --outdir recon/nikto
+  ```

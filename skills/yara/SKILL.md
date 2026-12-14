@@ -37,3 +37,11 @@ yara -r -a 60 /tmp/check_artifact.yar ./recon/extracted/
 
 ## ARTEX Reporting
 - Verify rule matches manually to exclude benign libraries/test fixtures, then record confirmed indicators with exact file path, rule name, and byte offset via `record_fact` / `report_finding`.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_yara.py`
+  ```bash
+  python3 skills/yara/scripts/run_yara.py run --target "./recon/extracted" --dry-run
+  python3 skills/yara/scripts/run_yara.py run --target "./recon/extracted" --outdir recon/yara
+  ```

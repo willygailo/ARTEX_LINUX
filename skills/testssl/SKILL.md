@@ -31,3 +31,11 @@ jq -r '.[] | select(.severity=="LOW" or .severity=="MEDIUM" or .severity=="HIGH"
 
 ## ARTEX Reporting
 - Report verified high-impact TLS issues (SSLv3/TLS 1.0/1.1 enabled, weak RC4/3DES/EXPORT ciphers, expired/invalid cert chains, missing HSTS) via `record_fact` or `report_finding` with exact JSON evidence.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_testssl.py`
+  ```bash
+  python3 skills/testssl/scripts/run_testssl.py run --target "https://app.example.com:443" --dry-run
+  python3 skills/testssl/scripts/run_testssl.py run --target "https://app.example.com:443" --outdir recon/testssl
+  ```

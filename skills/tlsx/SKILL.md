@@ -36,3 +36,11 @@ tlsx -u 203.0.113.10 -p 443,8443 -san -cn -silent -resp-only \
 ## ARTEX Reporting
 - Feed newly discovered in-scope SAN hostnames into `insert_assets`.
 - Record expired, self-signed, mismatched, or legacy TLS 1.0/1.1 services as `record_fact` (escalate to `testssl` for deep verification before `report_finding`).
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_tlsx.py`
+  ```bash
+  python3 skills/tlsx/scripts/run_tlsx.py run --target "recon/live_subs.txt" --dry-run
+  python3 skills/tlsx/scripts/run_tlsx.py run --target "recon/live_subs.txt" --outdir recon/tlsx
+  ```

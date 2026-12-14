@@ -38,3 +38,11 @@ nmap -sT -sV -sC -p "$PORTS" example.com --host-timeout 90s -oA recon/nmap_servi
 ## ARTEX Reporting
 - Register discovered `ip` / `service` ports via `insert_assets`.
 - Note non-standard exposed ports (e.g., `:8080`, `:9200`, `:2375`) as `record_fact` for follow-up intents.
+
+## Reference & Helper Script
+- Full flag matrix, output schemas, chaining, and troubleshooting: [reference.md](reference.md)
+- Reusable Python wrapper & output parser: `scripts/run_naabu.py`
+  ```bash
+  python3 skills/naabu/scripts/run_naabu.py run --target "recon/origin_ips.txt" --dry-run
+  python3 skills/naabu/scripts/run_naabu.py run --target "recon/origin_ips.txt" --outdir recon/naabu
+  ```
