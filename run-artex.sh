@@ -11,7 +11,7 @@ set -eu
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$DIR"
-export PATH="$HOME/go/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
+export PATH="$HOME/go/bin:$HOME/.local/bin:$HOME/google-cloud-sdk/bin:/usr/local/bin:/usr/sbin:$PATH"
 
 if [ -f ./.env ]; then
   set -a

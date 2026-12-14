@@ -3,7 +3,7 @@
 # Usage:
 #   ./setup.sh                  # Download verified artex binary, generate config.json/.env, start Postgres
 #   ./setup.sh --binary-only    # Only download & SHA256-verify the Linux artex binary
-#   ./setup.sh --install-tools  # Also install optional user-space CLI tools (semgrep, grype, jwt_tool, graphql-cop)
+#   ./setup.sh --install-tools  # Also install optional user-space CLI tools (semgrep, grype, jwt_tool, graphql-cop, bandit, checkov, osv-scanner, hadolint)
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -183,6 +183,47 @@ EOF
 exec "$HOME/.local/share/graphql-cop/.venv/bin/python" "$HOME/.local/share/graphql-cop/graphql-cop.py" "$@"
 EOF
   chmod +x "$HOME/.local/bin/graphql-cop"
+  echo "[setup] Installing bandit & checkov..."
+  uv tool install --upgrade bandit
+  uv tool install --upgrade checkov
+
+  local arch osv_asset hado_asset osv_url hado_url
+  arch="$(detect_arch)"
+  osv_asset="osv-scanner_linux_${arch}"
+  if [ "$arch" = "amd64" ]; then
+    hado_asset="hadolint-linux-x86_64"
+  else
+    hado_asset="hadolint-linux-arm64"
+  fi
+
+  echo "[setup] Installing osv-scanner..."
+  osv_url="$(curl -fsSL https://api.github.com/repos/google/osv-scanner/releases/latest | python3 -c '
+import json, sys
+target = sys.argv[1]
+for a in json.load(sys.stdin).get("assets", []):
+    if a["name"] == target:
+        print(a["browser_download_url"])
+        break
+' "$osv_asset")"
+  if [ -n "$osv_url" ]; then
+    curl -fsSL "$osv_url" -o "$HOME/.local/bin/osv-scanner"
+    chmod +x "$HOME/.local/bin/osv-scanner"
+  fi
+
+  echo "[setup] Installing hadolint..."
+  hado_url="$(curl -fsSL https://api.github.com/repos/hadolint/hadolint/releases/latest | python3 -c '
+import json, sys
+target = sys.argv[1].lower()
+for a in json.load(sys.stdin).get("assets", []):
+    if a["name"].lower() == target:
+        print(a["browser_download_url"])
+        break
+' "$hado_asset")"
+  if [ -n "$hado_url" ]; then
+    curl -fsSL "$hado_url" -o "$HOME/.local/bin/hadolint"
+    chmod +x "$HOME/.local/bin/hadolint"
+  fi
+
   echo "[setup] Extra user-space tools installed into ~/.local/bin."
 }
 

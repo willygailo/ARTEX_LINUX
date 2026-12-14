@@ -8,7 +8,7 @@
 # 🚀 ARTEX Linux — Step-by-Step Quick Start
 
 [![Back to README](https://img.shields.io/badge/📖_Main-README-06B6D4?style=for-the-badge)](README.md)
-[![Skills](https://img.shields.io/badge/🧩_Skills-40_Modular_Tools-10B981?style=for-the-badge)](README.md#-included-modular-skills-40-folders)
+[![Skills](https://img.shields.io/badge/🧩_Skills-64_Modular_Tools-10B981?style=for-the-badge)](README.md#-included-modular-skills-64-folders)
 [![Platform](https://img.shields.io/badge/🐧_Linux-amd64_%7C_arm64-3B82F6?style=for-the-badge)](#step-1--clone-the-repository)
 
 **Follow these 6 simple steps to go from a fresh `git clone` to a fully working ARTEX AI workspace on Linux / Kali.**
@@ -70,17 +70,17 @@ Run the bootstrap script:
 | Step | Action |
 | :---: | :--- |
 | 1️⃣ | Detects your CPU (`linux-amd64` or `linux-arm64`) and downloads the latest official `RuoJi6/ARTEX` binary. |
-| 2️⃣ | Verifies the binary checksum against official `SHA256SUMS` and keeps all **40 skills** in `skills/` intact. |
+| 2️⃣ | Verifies the binary checksum against official `SHA256SUMS` and keeps all **64 skills** in `skills/` intact. |
 | 3️⃣ | Generates a strong random PostgreSQL password and creates private local `.env` and `config.json` files (`chmod 600`). |
 | 4️⃣ | Starts a dedicated **PostgreSQL 16** container (`artex-postgres`) bound safely to `127.0.0.1:5433`. |
 
 <details>
-<summary><b>⚡ Optional: Install Extra CLI Tools (semgrep, grype, jwt_tool, graphql-cop, rea)</b></summary>
+<summary><b>⚡ Optional: Install Extra CLI Tools (semgrep, grype, jwt_tool, graphql-cop, bandit, checkov, osv-scanner, hadolint, rea)</b></summary>
 
 If you want all optional user-space tools used by the modular skills:
 
 ```bash
-# Installs semgrep, grype, jwt_tool, and graphql-cop into ~/.local/bin (requires uv)
+# Installs semgrep, grype, jwt_tool, graphql-cop, bandit, checkov, osv-scanner, hadolint into ~/.local/bin (requires uv)
 ./setup.sh --install-tools
 
 # Installs the REA CLI for the reverse-engineer-anything skill (requires Node.js / npm)
@@ -162,7 +162,7 @@ nohup ./run-artex.sh > artex.log 2>&1 &
 | **Streaming** | **On** | **On** |
 
 4. ⚡ Click **Test connection** → **`+ New`** → then click **Set active** on the profile card.
-5. 🧩 Go to **System → Skills** to inspect all **40 modular per-tool skills** and toggle which skills each agent can use under **System → Agents**.
+5. 🧩 Go to **System → Skills** to inspect all **64 modular per-tool skills** and toggle which skills each agent can use under **System → Agents**.
 
 ---
 
@@ -233,4 +233,4 @@ newgrp docker
 ---
 
 > [!WARNING]
-> **Authorized Use Only:** Use ARTEX and its 40 modular skills strictly for authorized security assessments, defensive hardening, educational research, and isolated local labs. See [`README.md`](README.md#️-authorized-use--license) for full license terms (`AGPL-3.0` / `MIT`).
+> **Authorized Use Only:** Use ARTEX and its 64 modular skills strictly for authorized security assessments, defensive hardening, educational research, and isolated local labs. See [`README.md`](README.md#️-authorized-use--license) for full license terms (`AGPL-3.0` / `MIT`).

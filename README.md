@@ -6,16 +6,16 @@
 <br />
 
 [![Platform](https://img.shields.io/badge/Platform-Linux%20amd64%20%7C%20arm64-06B6D4?style=for-the-badge&logo=linux&logoColor=white)](QUICKSTART.md)
-[![Skills](https://img.shields.io/badge/Modular%20Skills-40%20Tools-10B981?style=for-the-badge&logo=kalilinux&logoColor=white)](#-included-modular-skills-40-folders)
+[![Skills](https://img.shields.io/badge/Modular%20Skills-64%20Tools-10B981?style=for-the-badge&logo=kalilinux&logoColor=white)](#-included-modular-skills-64-folders)
 [![Database](https://img.shields.io/badge/PostgreSQL-16%20Alpine-336791?style=for-the-badge&logo=postgresql&logoColor=white)](docker-compose.yml)
 [![Contributors](https://img.shields.io/github/contributors/willygailo/ARTEX_LINUX?style=for-the-badge&color=8B5CF6&logo=github)](https://github.com/willygailo/ARTEX_LINUX/graphs/contributors)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-F59E0B?style=for-the-badge)](https://www.gnu.org/licenses/agpl-3.0.html)
 
-**Turnkey Linux & Kali workspace for [ARTEX](https://github.com/RuoJi6/ARTEX) — an autonomous multi-agent security assessment platform powered by a Dual-Graph engine (Exploration Graph + Asset Graph), MITM traffic recording, and 40 isolated per-tool skills.**
+**Turnkey Linux & Kali workspace for [ARTEX](https://github.com/RuoJi6/ARTEX) — an autonomous multi-agent security assessment platform powered by a Dual-Graph engine (Exploration Graph + Asset Graph), MITM traffic recording, and 64 isolated per-tool skills.**
 
 [🚀 Quick Start](#-quick-start-3-commands) ·
 [✨ Key Features](#-key-features) ·
-[🧩 40 Modular Skills](#-included-modular-skills-40-folders) ·
+[🧩 64 Modular Skills](#-included-modular-skills-64-folders) ·
 [🤖 LLM Setup](#-llm-provider-configuration) ·
 [🏗️ Architecture](#️-architecture-overview) ·
 [🤝 Contributors](#-contributors) ·
@@ -30,7 +30,7 @@
 | Pillar | Capabilities |
 | :--- | :--- |
 | 🧠 **Dual-Graph AI Engine** | Separates **Asset Graph** (global deduplicated domains, subdomains, IPs, services, endpoints) from **Exploration Graph** (per-task goals, intents, facts, findings, and lineage) so planner and worker agents collaborate systematically. |
-| 🧩 **40 Modular Per-Tool Skills** | Every CLI tool lives in its own isolated folder (`skills/<tool>/SKILL.md`) with strict scope boundaries, rate limits, 120s/2048 MiB resource guardrails, and structured JSON/jq parsing—toggleable per agent in **System → Skills**. |
+| 🧩 **64 Modular Per-Tool Skills** | Every CLI tool lives in its own isolated folder (`skills/<tool>/SKILL.md`) with strict scope boundaries, rate limits, 120s/2048 MiB resource guardrails, and structured JSON/jq parsing—toggleable per agent in **System → Skills**. |
 | ⚡ **One-Command Bootstrap (`setup.sh`)** | Auto-detects `linux-amd64` / `linux-arm64`, downloads the latest official `RuoJi6/ARTEX` release binary, verifies `SHA256SUMS`, provisions PostgreSQL 16 via Docker Compose, and creates `chmod 600` local configs with zero leaked secrets. |
 | 🔍 **MITM Traffic Recording & Guardrails** | Built-in recording proxy (`127.0.0.1:8788`), interactive human-in-the-loop approval gates, manual vulnerability retesting (`retester`), and AI finding deduplication/unified reporting. |
 | 🤖 **Multi-LLM Flexibility** | Works with **NVIDIA NIM (`build.nvidia.com`)**, **OpenAI**, **Anthropic**, **Gemini**, and **Ollama Cloud** via `.env` or live multi-profile pools inside the Web UI. |
@@ -62,7 +62,7 @@ Then open **http://localhost:8787** in your browser to create your admin passwor
 | :--- | :--- |
 | `./setup.sh` | Full setup: downloads & SHA256-verifies latest Linux `artex`, creates `.env` & `config.json` (`chmod 600`), and starts `artex-postgres` on `127.0.0.1:5433`. |
 | `./setup.sh --binary-only` | Only downloads and verifies the latest native Linux `artex` binary (keeps existing configs and `skills/`). |
-| `./setup.sh --install-tools` | Also installs extra user-space tools (`semgrep`, `grype`, `jwt_tool`, `graphql-cop`) into `~/.local/bin` via `uv`. |
+| `./setup.sh --install-tools` | Also installs extra user-space tools (`semgrep`, `grype`, `jwt_tool`, `graphql-cop`, `bandit`, `checkov`, `osv-scanner`, `hadolint`) into `~/.local/bin` via `uv`. |
 | `./run-artex.sh` | Loads `.env`, prepends `$HOME/go/bin:$HOME/.local/bin:/usr/local/bin` to `PATH`, checks for duplicate instances on `:8787`, and starts ARTEX in the foreground (`Ctrl+C` to stop). |
 | `./run-artex.sh --restart` | Gracefully stops any running ARTEX instance and starts fresh. |
 | `./run-artex.sh --stop` | Cleanly stops any running ARTEX supervisor and backend process. |
@@ -88,7 +88,7 @@ See [`.env.example`](.env.example) for ready-to-copy environment variable blocks
 
 ---
 
-## 🧩 Included Modular Skills (40 Folders)
+## 🧩 Included Modular Skills (64 Folders)
 
 Each tool has its own dedicated folder under [`skills/`](skills/) so ARTEX agents load only the exact skill needed without bloating context windows. You can enable/disable skills individually per agent under **System → Skills** or **System → Agents**.
 
@@ -96,26 +96,34 @@ Each tool has its own dedicated folder under [`skills/`](skills/) so ARTEX agent
 | :--- | :---: | :--- |
 | 🛠️ **Built-in Platform Skills** | `3` | `api-recon` · `playwright-cli` · `scopesentry` |
 | 🌐 **Recon, DNS & TLS** | `5` | `subfinder` · `amass` · `dnsx` · `puredns` · `tlsx` |
+| 🛰️ **OSINT, ASN & Visual Recon** | `6` | `asnmap` · `cdncheck` · `gowitness` · `uncover` · `shodan` · `theharvester` |
 | 🔌 **Port & Service Discovery** | `3` | `nmap` · `naabu` · `rustscan` |
 | 🕷️ **HTTP Probing & Crawling** | `5` | `httpx` · `katana` · `gau` · `wafw00f` · `whatweb` |
 | 📂 **Directory, API & Parameters** | `5` | `ffuf` · `feroxbuster` · `kiterunner` · `arjun` · `paramspider` |
-| 🛡️ **Web, API, Auth, TLS & Traffic** | `9` | `nuclei` · `nikto` · `wpscan` · `testssl` · `jwt-tool` · `graphql-cop` · `interactsh` · `dalfox` · `tshark` |
-| 🔐 **Secrets, SAST & SBOM** | `5` | `gitleaks` · `trufflehog` · `trivy` · `semgrep` · `grype` |
+| 🛡️ **Web, API, Auth, TLS, CVE & Traffic** | `12` | `nuclei` · `nikto` · `wpscan` · `testssl` · `sslyze` · `jwt-tool` · `graphql-cop` · `interactsh` · `dalfox` · `tshark` · `mitmproxy` · `cvemap` |
+| 🔐 **Secrets, SAST, IaC & SBOM** | `9` | `gitleaks` · `trufflehog` · `trivy` · `semgrep` · `grype` · `osv-scanner` · `bandit` · `checkov` · `hadolint` |
+| ☁️ **Multi-Cloud Posture** | `3` | `cloudlist` · `aws-audit` · `gcloud-audit` |
+| 📱 **Mobile (APK), Firmware & Metadata** | `4` | `jadx` · `apktool` · `binwalk` · `exiftool` |
+| 🔍 **Binary, YARA, Forensics & Host** | `4` | `radare2` · `yara` · `volatility` · `lynis` |
 | 🏢 **Internal Network & AD Audit** | `4` | `netexec` · `enum4linux-ng` · `certipy` · `impacket` |
 | 🔬 **Reverse Engineering** | `1` | `reverse-engineer-anything` *(powered by [morluto/rea](https://github.com/morluto/rea) — install CLI with `npm install -g rea-agents`)* |
 
 <details>
-<summary><b>📋 Expand detailed tool-by-tool breakdown (all 40 skills)</b></summary>
+<summary><b>📋 Expand detailed tool-by-tool breakdown (all 64 skills)</b></summary>
 
-- **Built-in:** `api-recon` (static/runtime JS API discovery), `playwright-cli` (browser automation), `scopesentry` (ScopeSentry MCP asset sync)
-- **Recon & DNS:** `subfinder`, `amass`, `dnsx`, `puredns` (`massdns` + `alterx`), `tlsx`
-- **Ports & Services:** `nmap`, `naabu`, `rustscan`
-- **HTTP & Crawling:** `httpx`, `katana`, `gau` (`waybackurls` + `uro`), `wafw00f`, `whatweb`
-- **Content & API:** `ffuf`, `feroxbuster`, `kiterunner` (`kr`), `arjun`, `paramspider`
-- **Auditing & Verification:** `nuclei`, `nikto`, `wpscan`, `testssl`, `jwt-tool`, `graphql-cop`, `interactsh`, `dalfox`, `tshark`
-- **Secrets, SAST & Supply Chain:** `gitleaks`, `trufflehog`, `trivy`, `semgrep`, `grype` (`syft`)
-- **Internal & Active Directory:** `netexec` (`nxc`), `enum4linux-ng`, `certipy`, `impacket`
-- **Reverse Engineering:** `reverse-engineer-anything` (`rea` CLI / MCP — native binaries, Electron/JS, Android APKs, .NET, firmware)
+- **Built-in (3):** `api-recon` (static/runtime JS API discovery), `playwright-cli` (browser automation), `scopesentry` (ScopeSentry MCP asset sync)
+- **Recon & DNS (5):** `subfinder`, `amass`, `dnsx`, `puredns` (`massdns` + `alterx`), `tlsx`
+- **OSINT, ASN & Visual Recon (6):** `asnmap`, `cdncheck`, `gowitness`, `uncover`, `shodan`, `theharvester`
+- **Ports & Services (3):** `nmap`, `naabu`, `rustscan`
+- **HTTP & Crawling (5):** `httpx`, `katana`, `gau` (`waybackurls` + `uro`), `wafw00f`, `whatweb`
+- **Content & API (5):** `ffuf`, `feroxbuster`, `kiterunner` (`kr`), `arjun`, `paramspider`
+- **Web, API, TLS, CVE & Traffic (12):** `nuclei`, `nikto`, `wpscan`, `testssl`, `sslyze`, `jwt-tool`, `graphql-cop`, `interactsh`, `dalfox`, `tshark`, `mitmproxy`, `cvemap`
+- **Secrets, SAST, IaC & SBOM (9):** `gitleaks`, `trufflehog`, `trivy`, `semgrep`, `grype` (`syft`), `osv-scanner`, `bandit`, `checkov`, `hadolint`
+- **Multi-Cloud Posture (3):** `cloudlist`, `aws-audit`, `gcloud-audit`
+- **Mobile, Firmware & Metadata (4):** `jadx`, `apktool`, `binwalk`, `exiftool`
+- **Binary, Forensics & Host Hardening (4):** `radare2`, `yara`, `volatility`, `lynis`
+- **Internal & Active Directory (4):** `netexec` (`nxc`), `enum4linux-ng`, `certipy`, `impacket`
+- **Reverse Engineering (1):** `reverse-engineer-anything` (`rea` CLI / MCP — native binaries, Electron/JS, Android APKs, .NET, firmware)
 
 </details>
 
@@ -131,7 +139,7 @@ flowchart LR
     RUN --> SUP["start.sh<br/>Supervisor Loop"]
     SUP --> BIN["artex (Go + Next.js)<br/>:8787 UI/API · :8788 Proxy"]
     CFG["config.json (chmod 600)"] --> BIN
-    SKILLS["skills/ (40 Folders)"] --> BIN
+    SKILLS["skills/ (64 Folders)"] --> BIN
   end
 
   subgraph INFRA["🗄️ Data & External Services"]
@@ -169,7 +177,7 @@ flowchart LR
 ARTEX_LINUX/
 ├── assets/
 │   └── banner.svg          # Hero README banner
-├── skills/                 # 40 modular per-tool skill folders (<tool>/SKILL.md)
+├── skills/                 # 64 modular per-tool skill folders (<tool>/SKILL.md)
 ├── setup.sh                # One-command Linux bootstrap (amd64/arm64 + SHA256 verify)
 ├── run-artex.sh            # PATH-hardened launcher loading .env -> start.sh
 ├── start.sh                # Official supervisor script (handles self-update exit 75)
