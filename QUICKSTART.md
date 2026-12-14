@@ -126,14 +126,20 @@ Launch ARTEX using `./run-artex.sh` (it loads `.env`, adds `~/go/bin` & `~/.loca
 ```bash
 ./run-artex.sh
 ```
-Press `Ctrl+C` anytime to stop cleanly.
+Press `Ctrl+C` anytime to stop cleanly. *(If ARTEX is already running on `:8787`, `run-artex.sh` detects it automatically instead of crash-looping.)*
 
-### Option B — Run in Background *(keeps running after closing terminal)*
+### Option B — Restart or Stop an Existing Instance
+```bash
+./run-artex.sh --restart   # Gracefully stop & start fresh
+./run-artex.sh --stop      # Cleanly stop any running instance
+```
+
+### Option C — Run in Background *(keeps running after closing terminal)*
 ```bash
 nohup ./run-artex.sh > artex.log 2>&1 &
 ```
 
-### Option C — Use Custom Ports *(optional)*
+### Option D — Use Custom Ports *(optional)*
 ```bash
 ./run-artex.sh -addr :9000 -proxy 127.0.0.1:9001
 ```
@@ -168,7 +174,8 @@ Use these handy commands anytime to check status, view logs, or stop/restart ser
 | :--- | :--- |
 | ❤️ **Health Check** | `curl --noproxy '*' http://127.0.0.1:8787/api/health` *(expects `{"ok":true}`)* |
 | 📜 **Watch Live Logs** | `tail -f artex.log` |
-| 🛑 **Stop Background ARTEX** | `pkill -TERM -f './start.sh'` |
+| 🔁 **Restart ARTEX Cleanly** | `./run-artex.sh --restart` |
+| 🛑 **Stop Running ARTEX** | `./run-artex.sh --stop` |
 | 🐘 **Check PostgreSQL Status** | `docker exec artex-postgres pg_isready -U artex -d artex` |
 | ▶️ **Start / Stop PostgreSQL** | `docker compose up -d` / `docker compose stop` |
 | 🔄 **Update ARTEX Binary** | Click **System → Settings → Version & Update** in the Web UI *(or re-run `./setup.sh --binary-only`)* |
@@ -178,15 +185,15 @@ Use these handy commands anytime to check status, view logs, or stop/restart ser
 ## 🛠️ Common Troubleshooting
 
 <details>
-<summary><b>❌ <code>bind: address already in use</code> or infinite <code>1s → 2s → 4s</code> restart loop</b></summary>
+<summary><b>❌ <code>Port :8787 is already in use</code> or <code>bind: address already in use</code></b></summary>
 
-Another ARTEX instance is already using port `:8787` or `:8788`. Stop the existing instance first, then start fresh:
+Another ARTEX instance is already running on `:8787` / `:8788`. Use the built-in `--restart` or `--stop` flags:
 ```bash
-pkill -TERM -f './start.sh'
-ss -tlnp | grep -E '8787|8788'
-./run-artex.sh
+./run-artex.sh --restart   # Gracefully stop old instance & start fresh
+# or
+./run-artex.sh --stop      # Stop running instance
 ```
-Or launch on different ports: `./run-artex.sh -addr :9000 -proxy 127.0.0.1:9001`.
+Or launch a second instance on different ports: `./run-artex.sh -addr :9000 -proxy 127.0.0.1:9001`.
 
 </details>
 

@@ -63,7 +63,9 @@ Then open **http://localhost:8787** in your browser to create your admin passwor
 | `./setup.sh` | Full setup: downloads & SHA256-verifies latest Linux `artex`, creates `.env` & `config.json` (`chmod 600`), and starts `artex-postgres` on `127.0.0.1:5433`. |
 | `./setup.sh --binary-only` | Only downloads and verifies the latest native Linux `artex` binary (keeps existing configs and `skills/`). |
 | `./setup.sh --install-tools` | Also installs extra user-space tools (`semgrep`, `grype`, `jwt_tool`, `graphql-cop`) into `~/.local/bin` via `uv`. |
-| `./run-artex.sh` | Loads `.env`, prepends `$HOME/go/bin:$HOME/.local/bin:/usr/local/bin` to `PATH`, and starts ARTEX in the foreground (`Ctrl+C` to stop). |
+| `./run-artex.sh` | Loads `.env`, prepends `$HOME/go/bin:$HOME/.local/bin:/usr/local/bin` to `PATH`, checks for duplicate instances on `:8787`, and starts ARTEX in the foreground (`Ctrl+C` to stop). |
+| `./run-artex.sh --restart` | Gracefully stops any running ARTEX instance and starts fresh. |
+| `./run-artex.sh --stop` | Cleanly stops any running ARTEX supervisor and backend process. |
 | `nohup ./run-artex.sh > artex.log 2>&1 &` | Runs ARTEX persistently in the background. |
 | `./run-artex.sh -addr :9000 -proxy 127.0.0.1:9001` | Runs ARTEX on custom Web UI and traffic-proxy ports. |
 
@@ -185,7 +187,8 @@ ARTEX_LINUX/
 
 - **Check health:** `curl --noproxy '*' http://127.0.0.1:8787/api/health` → `{"ok":true}`
 - **Tail logs:** `tail -f artex.log`
-- **Stop background server:** `pkill -TERM -f './start.sh'`
+- **Restart cleanly:** `./run-artex.sh --restart`
+- **Stop running server:** `./run-artex.sh --stop`
 - **Start/stop PostgreSQL:** `docker compose up -d` / `docker compose stop`
 - **One-click upgrade:** Open **System → Settings → Version & Update** in the Web UI (supported automatically because `./run-artex.sh` delegates to `./start.sh`).
 - **Backup & Restore:** Available inside **System → Settings → Backup & Migration** (`artex-backup-*.tar.zst`).
